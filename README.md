@@ -16,7 +16,7 @@ Docente: Myrna Villegas Gaytán
 
 Semestre: 3°
 
-## Proyecto 01 Ordenamiento y estadísticas de calificaciones
+## Proyecto 01 Ordenamiento y estadísticas de calificaciones (Algoritmo Burbuja)
 ### Descripción
 Programa desarrollado en C# que permite capturar manualmente o generar de forma aleatoria un conjunto de calificaciones de estudiantes y ordenarlas mediante el algoritmo de ordenamiento Burbuja (Bubble Sort), implementado de forma manual sin emplear métodos de ordenamiento predefinidos del lenguaje. Permite elegir el sentido del ordenamiento (de menor a mayor o de mayor a menor), mostrar la lista original y la lista ordenada lado a lado, y registrar el número de comparaciones, intercambios y pasadas realizadas por el algoritmo. Adicionalmente calcula estadísticas básicas del grupo (promedio, mediana, calificación mayor y calificación menor), todo desde un menú en consola.
 

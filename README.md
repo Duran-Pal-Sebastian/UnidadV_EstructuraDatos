@@ -1,6 +1,6 @@
 # Estructuras de Datos || UNIDAD 5
 
-## Datos de los alumnos
+## Datos de los alumnos (GUAYABA´S TEAM)
 
 Nombre: Sebastián Durán Palma 25410172
 

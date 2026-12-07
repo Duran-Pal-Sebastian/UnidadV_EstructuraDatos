@@ -1,0 +1,20 @@
+﻿using System;
+
+namespace Programa8_RadixVentas
+{
+    public class PasoRadix
+    {
+        public string Posicion { get; private set; }
+        public long Divisor { get; private set; }
+        public int[][] Cubetas { get; private set; }
+        public int[] Resultado { get; private set; }
+
+        public PasoRadix(string posicion, long divisor, int[][] cubetas, int[] resultado)
+        {
+            Posicion = posicion;
+            Divisor = divisor;
+            Cubetas = cubetas;
+            Resultado = resultado;
+        }
+    }
+}

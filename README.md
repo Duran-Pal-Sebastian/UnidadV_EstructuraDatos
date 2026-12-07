@@ -338,3 +338,208 @@ Con una lista de 100 mediciones aleatorias (los valores varían en cada ejecuci�
 - Validación de entrada de datos (`int.TryParse`, `double.TryParse`)
 - Generación de números aleatorios (`Random`) y redondeo (`Math.Round`)
 - Formato numérico independiente de la configuración regional (`CultureInfo.InvariantCulture`)
+
+## Programa 06 Organización de Números de Matrícula (Algoritmo ShellSort)
+
+### Descripción
+Programa desarrollado en C# que permite capturar manualmente (mínimo 15) o generar de forma aleatoria números de matrícula y ordenarlos de forma ascendente mediante el algoritmo ShellSort, implementado de forma manual sin emplear métodos de ordenamiento predefinidos del lenguaje. Valida que cada matrícula sea numérica y única, muestra la lista original junto a la lista ordenada, reporta los intervalos utilizados y el número de comparaciones y movimientos, y permite repetir el proceso con otra secuencia de datos sin cerrar el programa, todo desde un menú en consola.
+
+### Propósito didáctico
+Implementar ShellSort sobre datos que representan identificadores numéricos, como los números de matrícula de los estudiantes.
+
+### Lenguaje
+C#
+
+### IDE
+Visual Studio
+
+### Funcionalidades
+- Captura de 15 a 100 matrículas numéricas, con validación de entrada (solo dígitos, mayores a 0 y de máximo 12 dígitos).
+- Validación de unicidad: no se permite capturar dos veces la misma matrícula.
+- Generación de matrículas aleatorias únicas de 8 dígitos.
+- Ordenamiento ascendente con ShellSort.
+- Visualización de la lista original y de la lista ordenada lado a lado.
+- Visualización de los intervalos utilizados y del conteo de comparaciones y movimientos.
+- Repetición del proceso con otra secuencia de datos, con un contador de secuencias procesadas.
+
+### Estructura del proyecto
+- `ShellSort.cs`: clase que implementa el algoritmo, calcula la secuencia de intervalos y almacena los contadores de comparaciones y movimientos.
+- `Program.cs`: menú principal, captura y validación de datos, generación de matrículas y presentación de resultados.
+
+### Análisis del algoritmo
+- ShellSort es una generalización de la inserción simple: compara y desplaza elementos separados por un intervalo (gap), lo que permite mover los elementos a grandes distancias en pocos pasos.
+- Se utiliza la secuencia de intervalos de Shell (n/2, n/4, ..., 1); el último intervalo siempre es 1, por lo que el resultado final es una lista completamente ordenada.
+- Movimientos: se cuenta cada vez que un elemento se copia a otra posición, ya sea al desplazarlo o al colocar en su lugar final al elemento que se está insertando.
+- Se utiliza el tipo `long` para almacenar las matrículas, de modo que el programa soporta identificadores de hasta 12 dígitos, más allá del rango de un `int`.
+- Se ordena una copia del arreglo, por lo que la lista original se conserva intacta.
+- Es un algoritmo que ordena en el mismo lugar (memoria adicional constante) y no es estable; en este caso no afecta, porque las matrículas son únicas.
+- Complejidad temporal: depende de la secuencia de intervalos; con la secuencia original de Shell el peor caso es O(n²), aunque en la práctica supera a la inserción simple.
+
+### Ejemplo de ejecución
+Para las 15 matrículas `21520005 20210012 21520001 22110047 20190003 23050018 21520009 20250100 22000015 21999999 20180222 23110001 21520003 20170001 22220222`:
+
+| Resultado | Valor |
+|---|---|
+| Intervalos utilizados | 7, 3, 1 |
+| Comparaciones | 47 |
+| Movimientos | 35 |
+| Primera matrícula ordenada | 20170001 |
+| Última matrícula ordenada | 23110001 |
+
+### Conceptos utilizados
+- Algoritmos de ordenamiento (ShellSort)
+- Secuencia de intervalos (gaps) decrecientes
+- Arreglos y copia manual de arreglos
+- Identificadores numéricos y tipo de dato `long`
+- Análisis de algoritmos mediante contadores de comparaciones y movimientos
+- Programación Orientada a Objetos (Clases `ShellSort`, `Program`)
+- Métodos estáticos y propiedades (`get` y `private set`)
+- Estructuras de control (`for`, `foreach`, `while`, `do-while`, `switch`, condicionales)
+- Validación de entrada de datos (`int.TryParse`, `long.TryParse` con `NumberStyles.None`)
+- Generación de números aleatorios únicos (`Random`)
+
+---
+
+## Programa 07 Ordenamiento de Números de Identificación (Algoritmo Radix Sort)
+
+### Descripción
+Programa desarrollado en C# que permite capturar manualmente o generar de forma aleatoria números enteros no negativos y ordenarlos de forma ascendente mediante el algoritmo Radix Sort (ordenamiento por dígitos), implementado de forma manual sin emplear métodos de ordenamiento predefinidos del lenguaje. En lugar de comparar los números entre sí, el algoritmo los distribuye en cubetas (una cola por cada dígito del 0 al 9) según el dígito que se procesa en cada pasada, comenzando por las unidades y continuando con las decenas, centenas y demás posiciones. El programa muestra los números antes y después del ordenamiento, ofrece un modo paso a paso que muestra el contenido de cada cubeta en cada pasada, y reporta el número de pasadas y distribuciones, todo desde un menú en consola. El procesamiento de cada posición decimal se explica mediante comentarios en el código.
+
+### Propósito didáctico
+Comprender un ordenamiento por distribución que evita las comparaciones directas entre claves, utilizando una estructura auxiliar (las cubetas) para repartir los números según sus dígitos.
+
+### Lenguaje
+C#
+
+### IDE
+Visual Studio
+
+### Funcionalidades
+- Captura de 2 a 100 números enteros no negativos, con validación de entrada (solo dígitos; se rechazan negativos y decimales).
+- Generación de números aleatorios de 0 a 99999.
+- Visualización de la lista actual.
+- Ordenamiento ascendente con Radix Sort.
+- Visualización de los números antes y después del ordenamiento.
+- Modo paso a paso: nombre de la posición procesada (unidades, decenas, centenas...), fórmula del dígito, contenido de las 10 cubetas y lista después de recogerlas.
+- Conteo de pasadas, distribuciones en cubetas y comparaciones.
+
+### Estructura del proyecto
+- `PasoRadix.cs`: clase que guarda el resultado de cada pasada (posición procesada, divisor, contenido de las cubetas y lista resultante).
+- `RadixSort.cs`: clase que implementa el algoritmo, con los comentarios que explican el procesamiento de unidades, decenas y centenas, y que almacena los contadores y la traza del ordenamiento.
+- `Program.cs`: menú principal, captura y validación de datos, y presentación de resultados.
+
+### Análisis del algoritmo
+- Se utiliza la variante LSD (Least Significant Digit): se procesa un dígito por pasada, del menos al más significativo.
+- El dígito de cada posición se obtiene con la fórmula `(número / divisor) % 10`, donde el divisor es 1 para las unidades, 10 para las decenas, 100 para las centenas, y así sucesivamente. Si el número ya no tiene ese dígito, el resultado es 0.
+- La estructura auxiliar de distribución es un arreglo de 10 colas (cubetas), una por cada dígito. Por ser colas (FIFO), los elementos salen en el mismo orden en que entraron, lo que hace que cada pasada respete el orden de la anterior y que el algoritmo sea estable.
+- El número de pasadas es igual al número de dígitos del mayor de los números.
+- Radix Sort no compara los números entre sí para ordenarlos. Las únicas comparaciones se hacen en un paso previo, para encontrar el mayor y saber cuántas pasadas se necesitan.
+- Se utiliza el tipo `long` para el divisor, de modo que el programa soporta números de hasta 10 dígitos (hasta 2147483647) sin desbordamiento.
+- Se ordena una copia del arreglo, por lo que la lista original se conserva intacta.
+- Complejidad temporal: O(d · (n + k)), donde d es el número de dígitos del mayor, n la cantidad de números y k = 10 (cubetas). Requiere memoria auxiliar para las cubetas.
+- Solo funciona con claves enteras no negativas; las claves negativas o no numéricas se abordan en el Programa 8.
+
+### Ejemplo de ejecución
+Para la lista `170 45 75 90 802 24 2 66`:
+
+| Pasada | Posición | Lista después de recoger las cubetas |
+|---|---|---|
+| 1 | Unidades | 170 90 802 2 24 45 75 66 |
+| 2 | Decenas | 802 2 24 45 66 170 75 90 |
+| 3 | Centenas | 2 24 45 66 75 90 170 802 |
+
+Conteo del algoritmo: 3 pasadas, 24 distribuciones en cubetas (8 números x 3 pasadas), 0 comparaciones entre claves al distribuir y 7 comparaciones para hallar el mayor.
+
+### Conceptos utilizados
+- Algoritmos de ordenamiento por distribución (Radix Sort)
+- Estructuras auxiliares: arreglo de colas (`Queue<int>`) como cubetas
+- Procesamiento de dígitos con división entera y residuo (`/` y `%`)
+- Arreglos y copia manual de arreglos
+- Análisis de algoritmos mediante contadores de pasadas, distribuciones y comparaciones
+- Programación Orientada a Objetos (Clases `PasoRadix`, `RadixSort`, `Program`)
+- Colecciones genéricas (`Queue<T>`, `List<T>`) y propiedades (`get` y `private set`)
+- Estructuras de control (`for`, `do-while`, `while`, `switch`, condicionales)
+- Validación de entrada de datos (`int.TryParse` con `NumberStyles.None`)
+- Generación de números aleatorios (`Random`)
+
+---
+
+## Programa 08 Ordenamiento de Registros de Ventas por Folio (Algoritmo Radix Sort)
+
+### Descripción
+Programa desarrollado en C# que genera o registra ventas, cada una con un folio numérico, una descripción y un monto, y las ordena por folio de forma ascendente mediante el algoritmo Radix Sort, implementado de forma manual sin emplear métodos de ordenamiento predefinidos del lenguaje. El algoritmo distribuye en cubetas el registro completo de cada venta según los dígitos de su folio, de modo que el folio, la descripción y el monto permanecen siempre asociados. El programa muestra el orden resultante antes y después de ordenar, verifica automáticamente que cada folio conserve sus datos, y explica las limitaciones de Radix Sort con claves negativas o no numéricas, rechazando al registrar los folios que el algoritmo no puede procesar e indicando el motivo, todo desde un menú en consola.
+
+### Propósito didáctico
+Aplicar Radix Sort a registros con una clave numérica, cuidando la asociación entre la clave y el resto de los datos, y comprender sus limitaciones para claves negativas o no numéricas.
+
+### Lenguaje
+C#
+
+### IDE
+Visual Studio
+
+### Funcionalidades
+- Generación de 2 a 100 ventas aleatorias con folios únicos de 1 a 99999, descripción y monto.
+- Registro manual de ventas (folio, descripción y monto), con validación de folios repetidos.
+- Rechazo de folios negativos, no numéricos, decimales o demasiado grandes, con un mensaje que explica por qué Radix Sort no puede procesarlos.
+- Visualización de las ventas en el orden de registro.
+- Ordenamiento ascendente por folio con Radix Sort.
+- Visualización de la tabla antes y después del ordenamiento.
+- Modo paso a paso: contenido de las cubetas y folios después de cada pasada.
+- Conteo de pasadas, distribuciones y comparaciones.
+- Verificación automática de la asociación folio-registro.
+- Explicación de las limitaciones de Radix Sort (opción dedicada en el menú).
+- Vaciado de las ventas con confirmación del usuario.
+
+### Estructura del proyecto
+- `Venta.cs`: clase que representa un registro de venta (folio, descripción y monto).
+- `PasoRadix.cs`: clase que guarda el resultado de cada pasada (posición procesada, divisor, folios de cada cubeta y folios resultantes).
+- `RadixSort.cs`: clase que implementa el algoritmo sobre registros y almacena los contadores y la traza del ordenamiento.
+- `Program.cs`: menú principal, registro y validación de datos, verificación de la asociación y presentación de resultados.
+
+### Análisis del algoritmo
+- La clave de ordenamiento es el folio, pero a cada cubeta se envía la venta completa, por lo que el folio, la descripción y el monto nunca se separan.
+- Se utiliza la variante LSD (Least Significant Digit) con 10 cubetas implementadas como colas (`Queue<Venta>`); el dígito de cada posición se obtiene con `(folio / divisor) % 10`.
+- Al ser las cubetas colas (FIFO), el algoritmo es estable.
+- El número de pasadas es igual al número de dígitos del folio mayor, y no se comparan folios entre sí al distribuir; las únicas comparaciones sirven para hallar el folio mayor.
+- Se ordena una copia del arreglo de ventas, por lo que el orden de registro original se conserva.
+- Limitaciones de Radix Sort con las claves:
+  - Claves negativas: el signo no es un dígito; si se ignora, se ordena por valor absoluto. Se resuelve sumando el valor absoluto del menor para volver todas las claves no negativas (y restándolo al final) o separando negativos y positivos.
+  - Claves no numéricas (letras o símbolos): no hay dígitos que repartir; se puede adaptar procesando carácter por carácter con más cubetas, pero las claves de distinta longitud requieren relleno.
+  - Cantidad de dígitos: el costo crece con la longitud de la clave mayor.
+  - Memoria auxiliar: requiere las cubetas además del arreglo original.
+- Complejidad temporal: O(d · (n + k)), donde d es el número de dígitos del folio mayor, n la cantidad de ventas y k = 10.
+
+### Ejemplo de ejecución
+Para las ventas registradas en este orden: folio 1042 (Laptop, $12,500.00), folio 7 (Mouse, $250.50) y folio 305 (Teclado, $899.90):
+
+| Pasada | Posición | Folios después de recoger las cubetas |
+|---|---|---|
+| 1 | Unidades | 1042 305 7 |
+| 2 | Decenas | 305 7 1042 |
+| 3 | Centenas | 7 1042 305 |
+| 4 | Millares | 7 305 1042 |
+
+Resultado ordenado por folio:
+
+| Folio | Descripción | Monto |
+|---|---|---|
+| 7 | Mouse | $250.50 |
+| 305 | Teclado | $899.90 |
+| 1042 | Laptop | $12,500.00 |
+
+Conteo del algoritmo: 4 pasadas, 12 distribuciones en cubetas (3 ventas x 4 pasadas), 0 comparaciones entre folios al distribuir y 2 comparaciones para hallar el folio mayor. La verificación folio-registro resulta correcta.
+
+### Conceptos utilizados
+- Algoritmos de ordenamiento por distribución (Radix Sort)
+- Ordenamiento de registros con una clave numérica y conservación de datos asociados
+- Limitaciones de Radix Sort: claves negativas y no numéricas
+- Estructuras auxiliares: arreglo de colas (`Queue<Venta>`) como cubetas
+- Arreglos con contador de elementos y copia manual de arreglos
+- Análisis de algoritmos mediante contadores de pasadas, distribuciones y comparaciones
+- Programación Orientada a Objetos (Clases `Venta`, `PasoRadix`, `RadixSort`, `Program`)
+- Colecciones genéricas (`Queue<T>`, `List<T>`) y propiedades (`get` y `private set`)
+- Estructuras de control (`for`, `do-while`, `while`, `switch`, condicionales)
+- Validación de entrada de datos (`int.TryParse` con `NumberStyles.None`, `decimal.TryParse`)
+- Formato numérico independiente de la configuración regional (`CultureInfo.InvariantCulture`)
+- Generación de números aleatorios (`Random`)
